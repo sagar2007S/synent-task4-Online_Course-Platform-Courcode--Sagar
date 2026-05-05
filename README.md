@@ -153,7 +153,7 @@ You can use the following credentials for testing:
 
 Admin
 
-Email: admin@courcode.com
+Email: courcodeinfo@gmail.com
 Password: admin123
 
 ⚠️ These are test credentials for demo purposes only.
