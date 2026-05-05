@@ -1,6 +1,6 @@
 # 🎓 CourCode Backend (LMS Platform)
 
-A scalable backend system for an online course platform built using **Node.js, Express, MongoDB**, and **Razorpay integration**. This project supports full course management, secure authentication, enrollment, and progress tracking.
+A scalable full stack saas platform for an online course platform built using **Node.js, Express, MongoDB**, and **Razorpay integration**. This project supports full course management, secure authentication, enrollment, and progress tracking.
 
 ---
 
@@ -51,6 +51,7 @@ A scalable backend system for an online course platform built using **Node.js, E
 
 ## 🛠️ Tech Stack
 
+* **Frontend:** React.js
 * **Backend:** Node.js, Express.js
 * **Database:** MongoDB + Mongoose
 * **Authentication:** JWT
