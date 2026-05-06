@@ -15,7 +15,8 @@ const addSection = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Title and Order is Required");
   }
 
-  const isCourseExists = Course.findById(courseId);
+  const isCourseExists = await Course.findById(courseId);
+
   if(!isCourseExists){
     throw new ApiError(400, "Course Does not Exists ")
   }
@@ -24,10 +25,11 @@ const addSection = asyncHandler(async (req, res) => {
     title,
     order,
   });
-
   if (!section) {
     throw new ApiError(402, "Error Occurred while creating the section");
   }
+  isCourseExists?.sections.push(section._id);
+  await isCourseExists.save();
 
   return res
     .status(201)

@@ -31,9 +31,11 @@ export default function AdminCourse() {
   const load = async () => {
     try {
       const { data } = await getCourse(courseId);
+      console.log(data.data)
       setCourse(data.data);
       
-      setSections([]);
+      setSections(data.data.sections || []);
+      console.log(sections)
     } catch {
       toast.error("Failed to load course");
     } finally {

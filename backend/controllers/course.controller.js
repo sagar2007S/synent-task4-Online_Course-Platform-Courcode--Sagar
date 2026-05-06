@@ -15,7 +15,16 @@ const getCourse = asyncHandler(async (req, res) => {
       "Cousre Id either not valid or no course id present ",
     );
   }
-  const course = await Course.findById(courseId);
+  const course = await Course.findById(courseId)  
+  .populate({
+    path: "sections",
+    populate: {
+      path: "lectures"
+    }
+  });
+
+
+  console.log(course)
 
   if (!course) {
     throw new ApiError(404, "course does not found");

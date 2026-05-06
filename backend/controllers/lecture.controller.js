@@ -1,5 +1,6 @@
 import { Completeion } from "../models/completeion.model.js";
 import { Lecture } from "../models/lectures.model.js";
+import { Section } from "../models/section.model.js";
 import ApiError from "../utilities/ApiError.js";
 import ApiResponse from "../utilities/ApiResponse.js";
 import asyncHandler from "../utilities/asyncHandler.js";
@@ -66,6 +67,9 @@ const addLecture = asyncHandler(async (req, res) => {
   if (!lecture) {
     throw new ApiError(400, "Error Occured while creating the lecture");
   }
+  const section= await Section.findById(sectionId);
+  section.lectures.push(lecture._id)
+  await section.save();
   return res
     .status(201)
     .json(new ApiResponse(201, { lecture }, "Lecture Created Successfully"));
